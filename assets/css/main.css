@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url("../fonts/stylesheet.css");
+
+
+*,*:focus,*:hover{
+  outline:none !important;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+   font-family: 'Maison Neue Book';
+}
+
+body {
+  font-size: 18px;
+  overflow-x: hidden !important;
+  font-family: 'Maison Neue Book';
+  font-style: normal;
+  box-sizing: border-box !important;
+  line-height: 30px;
+}
+
+div, section, footer {
+  box-sizing: border-box;
+}
+
+
+body,
+html {
+  /* prevent horizontal scrolling */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+li,
+ul,
+ol {
+  list-style: none;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-style: normal;
+  color: #262C2C;
+  font-family: 'Maison Neue';
+  font-weight: 600
+}
+
+p {
+  font-size: 16px;
+  color: var(--text-color);
+  font-style: normal;
+  font-weight: 400;
+  color: #262C2C
+}
+
+button,
+button:hover,
+a,
+a:hover {
+  transition: 0.4s;
+}
+
+a {
+  color: var(--text-color);
+}
+
+a:hover {
+  color: #000;
+}
+a,
+a:hover,
+a:focus,
+a:active,
+button,
+button:focus,
+input,
+textarea {
+  outline: 0;
+  text-decoration: none;
+}
+
+.container{
+  width: 100%;
+  margin: auto;
+  max-width: 1310px !important;
+  padding: 0 15px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+.swiper-button-prev:after,
+.swiper-rtl .swiper-button-next:after {
+    content: '' !important;
+}
+
+.swiper-button-next:after,
+.swiper-rtl .swiper-button-prev:after {
+    content: '' !important;
+}
+
+.swiper-button-next svg,
+.swiper-button-prev svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+    position: relative !important;
+}
+
+.swiper-slide.swiper-slide-active {
+    --tw-border-opacity: 3 !important;
+}
+
+.swiper-slide.swiper-slide-active>.swiper-slide-active\:text-indigo-600 {
+    --tw-text-opacity: 3;
+}
+
+.swiper-slide.swiper-slide-active>.flex .grid .swiper-slide-active\:text-indigo-600 {
+    --tw-text-opacity: 3;
+}
+
+
+.bg-light-blue{
+  background-color: #DFEFF4;
+}
+
+.theme-bg{
+  background-color: #0E7DAD;
+}
+
+/* CSS Code */
+.swiper-wrapper {
+width: 100%;
+height: max-content !important;
+padding-bottom: 0 !important;
+-webkit-transition-timing-function: linear !important;
+transition-timing-function: linear !important;
+position: relative;
+}
+.swiper-pagination-current {
+color: #111827 !important;
+}
+.swiper-pagination-total {
+color: #9CA3AF;
+}
+
+
+#default-carousel .bg-white\/50 {
+  
+    background-color:rgba(14, 125, 173, 0.2); !important;
+
+}
+
+#default-carousel .bg-white {
+    --tw-bg-opacity: 9;
+    background-color: rgb(14 125 173 / var(--tw-bg-opacity, 8));
+}
+
+
+.marquee {
+  animation: scrolling var(--marquee-time) linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrolling {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-1 * var(--marquee-width))); }
+}
+
+
+
+#myTab .text-blue-600 {
+    --tw-text-opacity: 1;
+    color:#000 !important;
+}
+
+#myTab .border-blue-600 {
+    --tw-border-opacity: 1;
+    border-color: rgb(0 0 0 / var(--tw-border-opacity, 1));
+}
+
+
+
+.marquee-wrapper {
+    overflow: hidden; /* Hides content outside the view */
+    white-space: nowrap; /* Keeps all content on a single line */
+    width: 100%;
+    /* Add desired height, padding, etc. */
+}
+
+.marquee-track {
+    display: inline-block;
+    will-change: transform;
+    animation: marquee-animation 15s linear infinite; /* Adjust duration as needed */
+}
+
+.marquee-track:hover {
+    animation-play-state: paused; /* Optional: pause on hover */
+}
+
+@keyframes marquee-animation {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* This must be -50% to align with the duplicated content's start */
+        transform: translateX(-50%); 
+    }
+}
+
+
+.marquee-container {
+    width: 100%;
+    overflow: hidden; /* Hides the content outside the container */
+    white-space: nowrap;
+    box-sizing: border-box;
+    background-color: #F8F9FA;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%; /* Starts the content off-screen to the right */
+    animation: marquee 70s linear infinite; /* The animation properties */
+}
+
+@keyframes marquee {
+    100% {
+        transform: translateX(0);
+    }
+    0% {
+        /* Moves the content to the left by its full width */
+        /* For a seamless loop, you often need duplicated content or specific width calculations */
+        transform: translateX(-100%);
+    }
+}
+
+
+
+ /* Hide default range styling */
+    input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        position: absolute;
+        background: transparent;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    /* Custom track (hidden default) */
+    input[type="range"]::-webkit-slider-runnable-track {
+        height: 2px;
+    }
+
+    /* Custom thumb styling (Centered) */
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: white;
+        border: 2px solid #0E7DAD;
+        border-radius: 50%;
+        cursor: pointer;
+        pointer-events: auto;
+        position: relative;
+        z-index: 3;
+        transform: translateY(-30%);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: white;
+        border: 2px solid #0E7DAD;
+        border-radius: 50%;
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 3;
+        transform: translateY(-30%);
+    }
+
+    /* Centering the range input itself */
+    .slider-container {
+        position: relative;
+        height: 18px; /* Adjust height to fit thumb */
+    }
